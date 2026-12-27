@@ -8,6 +8,10 @@
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
 ![Node.js: v24.x](https://img.shields.io/badge/Node.js-v24.x-22C55E.svg)
 
+<p align="center">
+  <img src="./assets/banner.png" width="760" alt="Antigravity CLI Control — Cyberpunk Edition" />
+</p>
+
 A 100% local **MCP Bridge**, **Cyberpunk Galaxy Aurora Cyan Dashboard PWA**, and **Chrome MV3 Extension** enabling Chatbot Web to automate and control **Antigravity CLI** on Windows.
 
 > **Companion Ecosystem (Works Together with Antigravity CLI Control):**

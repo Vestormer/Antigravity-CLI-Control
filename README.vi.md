@@ -8,6 +8,10 @@
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
 ![Node.js: v24.x](https://img.shields.io/badge/Node.js-v24.x-22C55E.svg)
 
+<p align="center">
+  <img src="./assets/banner.png" width="760" alt="Antigravity CLI Control — Phiên Bản Cyberpunk" />
+</p>
+
 **Cầu nối MCP cục bộ 100%**, **Dashboard PWA giao diện Galaxy Aurora Cyan** và **Chrome Extension MV3** giúp Chatbot Web tự động hóa điều khiển **Antigravity CLI** trên Windows.
 
 > **Hệ sinh thái dùng chung với Antigravity CLI Control:**
