@@ -1,0 +1,978 @@
+    #accounts-section, #afModalBackdrop, #afToastStack {
+      --bg-0: #070d19;
+      --bg-1: #0c1626;
+      --bg-2: #101d32;
+
+      --panel-bg: rgba(8, 14, 28, 0.36);
+      --panel-bg-calm: rgba(11, 20, 36, 0.74);
+      --panel-border: rgba(142, 162, 255, 0.14);
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+      --text-main: #edf2fb;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+
+      --hour-color: #45e8fc;
+      --hour-deep: #0ea5c6;
+      --week-color: #97aaff;
+      --week-deep: #5c6ef0;
+
+      --amber: #fbbf24;
+      --coral: #ff6b6b;
+      --mint: #34d399;
+
+      --font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace;
+    }
+    @keyframes spinBorderGpu {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes ringCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes ringCCW {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+
+    @keyframes waterShimmerGpu {
+      0%   { transform: translate3d(-120%, 0, 0); }
+      100% { transform: translate3d(240%, 0, 0); }
+    }
+
+    @keyframes vortexBurst {
+      0%   { transform: rotate(0deg) scale(1); opacity: 1; }
+      45%  { transform: rotate(360deg) scale(1.18); opacity: 0.88; }
+      100% { transform: rotate(720deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.52; }
+      50%      { opacity: 0.9; }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.7; transform: scale(0.92); }
+      50%      { opacity: 1; transform: scale(1.16); }
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    
+
+    .mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Nền sao trôi rất chậm và dịu */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Overlay canvas toàn màn hình cho dòng năng lượng chuyển tài khoản */
+    #transfer-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid rgba(69, 232, 252, 0.72);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       2. KHỐI CHÍNH: "TÀI KHOẢN GOOGLE ĐÃ LƯU"
+       ===================================================================== */
+    .glass-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--panel-highlight), 0 16px 40px rgba(2, 6, 15, 0.42);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid rgba(142, 162, 255, 0.2);
+    }
+
+    /* Nút chính sáng băng */
+    .btn-primary-ice {
+      position: relative;
+      overflow: hidden;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8.5px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: linear-gradient(135deg, #f8fbff 0%, #dbeafe 100%);
+      color: #0b1628;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(125, 211, 252, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary-ice::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.68) 50%, transparent 75%);
+      transform: translateX(-125%);
+      transition: transform 0.52s ease;
+      pointer-events: none;
+    }
+
+    .btn-primary-ice:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(69, 232, 252, 0.34);
+    }
+    .btn-primary-ice:hover::after { transform: translateX(125%); }
+    .btn-primary-ice:active { transform: scale(0.98); }
+
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      perspective: 1100px;
+    }
+
+    /* Thẻ tài khoản — mặc định INACTIVE đứng yên, có viền ngọc tĩnh */
+    .account-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 18px;
+      background: rgba(9, 17, 32, 0.44);
+      border: 1px solid rgba(142, 162, 255, 0.16);
+      border-color: color-mix(in srgb, var(--gem-main) 34%, rgba(142, 162, 255, 0.12));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 10px 28px rgba(2, 6, 15, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.28s ease, border-color 0.28s ease, filter 0.3s ease, opacity 0.3s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    /* Ambient góc dịu màu ngọc cho thẻ không chọn (tĩnh) */
+    .account-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 110%, var(--gem-glow), transparent 72%),
+        radial-gradient(circle at 8% 12%, var(--gem-glow), transparent 36%);
+      opacity: 0.22;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Thẻ ĐANG CHỌN (.is-active): bật toàn bộ chuyển động */
+    .account-card.is-active {
+      border-color: var(--gem-main);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 14px 36px rgba(2, 6, 15, 0.5),
+        0 0 28px var(--gem-glow);
+    }
+
+    .account-card.is-active::before {
+      opacity: 0.55;
+      animation: auraPulse 4s ease-in-out infinite;
+    }
+
+    .account-card.is-disabled {
+      filter: grayscale(0.75) brightness(0.78);
+      opacity: 0.72;
+    }
+
+    /* Viền năng lượng xoay Conic GPU-compositor thuần (0 main-thread paint) — CHỈ chạy khi .is-active */
+    .card-orbit-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1.5px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .card-orbit-border::before {
+      content: "";
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240%;
+      aspect-ratio: 1;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 165deg,
+        var(--gem-glow) 235deg,
+        var(--gem-deep) 280deg,
+        var(--gem-main) 325deg,
+        var(--gem-soft) 354deg,
+        transparent 360deg
+      );
+    }
+
+    .account-card.is-active .card-orbit-border {
+      opacity: 1;
+    }
+
+    .account-card.is-active .card-orbit-border::before {
+      display: block;
+      animation: spinBorderGpu 5s linear infinite;
+    }
+
+    body[data-fx="low"] .account-card.is-active .card-orbit-border::before {
+      animation-duration: 9s;
+    }
+    body[data-fx="low"] .account-card.is-active .card-orbit-border {
+      opacity: 0.72;
+    }
+
+    /* Canvas hạt tinh thần nội bộ thẻ (chỉ vẽ trên .is-active) */
+    .card-mote-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Spotlight kính theo con trỏ (chỉ hiện rõ khi hover thẻ .is-active) */
+    .card-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      background: radial-gradient(300px circle at var(--mx) var(--my), var(--gem-glow) 0%, transparent 72%);
+    }
+    .account-card.is-active:hover .card-spotlight { opacity: 0.85; }
+
+    .card-inner {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #accounts-section .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    /* Mini Core Orb SVG (52x52) */
+    .mini-core {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(6, 13, 25, 0.9);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.68), 0 0 14px var(--gem-glow);
+    }
+
+    .account-card:not(.is-active) .mini-core {
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.68), 0 0 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .mini-core svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Mặc định ĐỨNG YÊN trên thẻ chưa chọn */
+    .mini-orbit-cw,
+    .mini-orbit-ccw {
+      transform-origin: 26px 26px;
+      animation: none;
+    }
+
+    /* CHỈ quay khi .is-active */
+    .account-card.is-active .mini-orbit-cw {
+      animation: ringCW 20s linear infinite;
+    }
+    .account-card.is-active .mini-orbit-ccw {
+      animation: ringCCW 13s linear infinite;
+    }
+
+    .mini-core.is-vortex svg {
+      animation: vortexBurst 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mini-core-id {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--gem-soft);
+    }
+
+    .card-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-id-label {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-email {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gem-name-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gem-soft);
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid color-mix(in srgb, var(--gem-main) 42%, transparent);
+    }
+
+    .gem-name-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gem-main);
+    }
+
+    .pill-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #a7f3d0;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    .pill-active .dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    .pill-off {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(71, 85, 105, 0.24);
+      border: 1px solid rgba(100, 116, 139, 0.36);
+    }
+
+    .pill-warn {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.44);
+    }
+
+    /* Khu vực 2 thanh Quota riêng biệt (5G & Tuần) */
+    .quota-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(6, 12, 24, 0.36);
+      border: 1px solid rgba(142, 162, 255, 0.14);
+    }
+
+    .meters-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .meter-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 38px;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .meter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .meter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .meter-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: visible;
+    }
+
+    .meter-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .meter-fill::after {
+      content: "";
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+    }
+
+    /* CHỈ chạy shimmer GPU-compositor trên thẻ đang chọn */
+    .account-card.is-active .meter-fill::after {
+      display: block;
+      animation: waterShimmerGpu 3.2s linear infinite;
+    }
+
+    body[data-fx="low"] .account-card.is-active .meter-fill::after {
+      animation: none;
+      display: none;
+    }
+
+    .meter-fill.is-hour {
+      background-image: linear-gradient(90deg, #0ea5c6 0%, #45e8fc 55%, #0ea5c6 100%);
+      box-shadow: 0 0 10px rgba(69, 232, 252, 0.35);
+    }
+
+    .meter-fill.is-week {
+      background-image: linear-gradient(90deg, #5c6ef0 0%, #97aaff 55%, #5c6ef0 100%);
+      box-shadow: 0 0 10px rgba(151, 170, 255, 0.35);
+    }
+
+    .meter-fill.is-warn {
+      background-image: linear-gradient(90deg, #d97706 0%, #fbbf24 40%, #ff6b6b 58%, #fbbf24 76%, #d97706 100%);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.42);
+    }
+
+    .meter-orb {
+      position: absolute;
+      right: -3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 9px currentColor, 0 0 3px #fff;
+      opacity: 0;
+    }
+    .account-card.is-active .meter-orb { opacity: 1; }
+
+    .meter-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Các nút hành động kính mờ với quét sáng chéo khi hover */
+    #accounts-section .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .fx-btn {
+      position: relative;
+      overflow: hidden;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6.5px 11.5px;
+      border-radius: 8px;
+      border: 1px solid rgba(142, 162, 255, 0.24);
+      background: rgba(15, 27, 48, 0.78);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fx-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.2) 50%, transparent 78%);
+      transform: translateX(-130%);
+      transition: transform 0.45s ease;
+      pointer-events: none;
+    }
+
+    .fx-btn:hover::after { transform: translateX(130%); }
+    .fx-btn:hover {
+      border-color: rgba(142, 162, 255, 0.5);
+      background: rgba(23, 40, 70, 0.94);
+    }
+    .fx-btn:active { transform: scale(0.96); }
+
+    .fx-btn-switch {
+      border-color: color-mix(in srgb, var(--gem-main, #45e8fc) 68%, transparent);
+      background: color-mix(in srgb, var(--gem-deep, #0ea5c6) 26%, rgba(10, 20, 38, 0.8));
+      color: var(--gem-soft, #cffafe);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--gem-main, #45e8fc) 22%, transparent);
+    }
+    .fx-btn-switch:hover {
+      border-color: var(--gem-main, #45e8fc);
+      box-shadow: 0 0 20px var(--gem-glow, rgba(69, 232, 252, 0.35));
+    }
+
+    .fx-btn-enable {
+      border-color: rgba(52, 211, 153, 0.56);
+      background: rgba(16, 185, 129, 0.18);
+      color: #a7f3d0;
+    }
+
+    .fx-btn-delete {
+      border-color: rgba(255, 107, 107, 0.38);
+      background: rgba(127, 29, 29, 0.24);
+      color: #fca5a5;
+    }
+    .fx-btn-delete:hover {
+      border-color: var(--coral);
+      background: rgba(220, 38, 38, 0.34);
+      color: #fee2e2;
+    }
+
+    .fx-btn-link {
+      padding: 5.5px 10.5px;
+      font-size: 11.5px;
+      border-radius: 999px;
+      border-color: rgba(142, 162, 255, 0.28);
+      background: rgba(12, 23, 42, 0.88);
+    }
+
+      padding: 6px 10px;
+      border-left: 2px solid rgba(251, 113, 133, 0.65);
+      background: rgba(159, 18, 57, 0.14);
+      border-radius: 0 6px 6px 0;
+      color: #fecdd3;
+      font-size: 11.5px;
+    }
+
+    /* Footer gốc */
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 8px 2px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .app-footer svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-sub);
+    }
+
+    /* =====================================================================
+       4. THANH ĐIỀU KHIỂN PREVIEW ĐÁY, MODALS & TOAST
+       ===================================================================== */
+    .af-toolbar {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 24px);
+      max-width: 1120px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(9, 17, 32, 0.92);
+      border: 1px solid rgba(142, 162, 255, 0.24);
+      box-shadow: 0 12px 32px rgba(2, 6, 15, 0.62);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .pb-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pb-select {
+      appearance: none;
+      background: rgba(16, 29, 51, 0.94);
+      color: var(--text-main);
+      border: 1px solid rgba(142, 162, 255, 0.3);
+      border-radius: 7px;
+      padding: 4.5px 22px 4.5px 9px;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+    }
+
+    .af-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 8, 18, 0.74);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+    .af-modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: rgba(11, 20, 38, 0.96);
+      border: 1px solid rgba(142, 162, 255, 0.3);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-card.is-wide { max-width: 700px; }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(142, 162, 255, 0.16);
+    }
+    .modal-head h3 { margin: 0; font-size: 15.5px; color: var(--text-main); }
+    .modal-x {
+      width: 30px; height: 30px; border-radius: 8px;
+      border: 1px solid rgba(142, 162, 255, 0.24);
+      background: rgba(19, 33, 56, 0.9); color: var(--text-sub);
+      font-size: 18px; cursor: pointer;
+    }
+    .modal-x:hover { color: #fff; border-color: var(--coral); }
+
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 12px; font-weight: 600; color: var(--text-sub); }
+    .form-input {
+      width: 100%; padding: 8.5px 11px; border-radius: 9px;
+      border: 1px solid rgba(142, 162, 255, 0.26);
+      background: rgba(6, 12, 24, 0.85); color: var(--text-main);
+      font-family: var(--font-ui); font-size: 13px;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 6px; }
+
+    .info-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(7, 13, 24, 0.72);
+      border: 1px solid rgba(142, 162, 255, 0.18);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
+    .gem-swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .gem-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(6, 12, 24, 0.8);
+      border: 1px solid rgba(142, 162, 255, 0.2);
+    }
+    .gem-swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .docs-code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.2px;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #060c18;
+      border: 1px solid rgba(142, 162, 255, 0.18);
+      color: #93c5fd;
+      white-space: pre-wrap;
+    }
+
+    .af-toast-stack {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(340px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .af-toast {
+      pointer-events: auto;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(11, 20, 38, 0.94);
+      border: 1px solid rgba(142, 162, 255, 0.24);
+      border-left: 3.5px solid var(--hour-color);
+      font-size: 12.5px;
+      color: var(--text-main);
+      box-shadow: 0 12px 28px rgba(2, 6, 15, 0.56);
+      animation: toastIn 0.2s ease;
+    }
+    .af-toast.is-success { border-left-color: var(--mint); }
+    .af-toast.is-warn    { border-left-color: var(--amber); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .is-spinning { animation: spinOnce 0.55s linear; }
+
+    @media (max-width: 820px) {
+      .accounts-grid { grid-template-columns: 1fr; }
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .app-shell { padding: 14px 12px 142px; }
+      .glass-panel, .calm-panel { padding: 16px; }
+      .quota-box { grid-template-columns: 1fr; }
+      .log-detail { margin-left: 0; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .account-card.is-active .card-orbit-border::before,
+      .account-card.is-active .mini-orbit-cw,
+      .account-card.is-active .mini-orbit-ccw,
+      .account-card.is-active .meter-fill::after,
+      .account-card.is-active::before,
+      .sse-dot, .pill-active .dot {
+        animation: none !important;
+      }
+    }
+#accounts-section.glass-panel {
+  background: rgba(8, 14, 28, 0.52) !important;
+  border: 1px solid rgba(142, 162, 255, 0.18) !important;
+}
+#accounts-section .account-card {
+  height: auto !important;
+  min-height: 0 !important;
+  background: rgba(9, 17, 32, 0.62);
+}
+#accounts-section .af-toolbar {
+  position: static !important;
+  transform: none !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 100%;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(8, 15, 28, 0.44);
+  border: 1px solid rgba(142, 162, 255, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#accounts-section .calm-btn {
+  appearance: none;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(142, 162, 255, 0.24);
+  background: rgba(16, 28, 48, 0.72);
+  color: #edf2fb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#accounts-section .calm-btn:hover {
+  background: rgba(24, 40, 68, 0.92);
+  border-color: rgba(142, 162, 255, 0.45);
+}

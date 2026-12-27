@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Click Confirm Cyberpunk – Chatbot &amp; CLI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <img src="icons/icon-128.png" alt="Auto Click Confirm" class="logo">
+    <div class="brand">
+      <h1 class="title-row"><span>Auto Click Confirm</span><span id="srvDot" class="srv-dot" data-i18n-title="ext.pop_srv_checking" title="Đang kiểm tra kết nối máy chủ..."></span></h1>
+      <div class="sub-row"><span class="sub" id="srvSub">Chatbot &amp; CLI · Cyberpunk</span><button id="reloadConnBtn" class="reload-btn" type="button" data-i18n-title="ext.pop_reload_tip" title="Kiểm tra lại kết nối máy chủ &amp; nạp lại tab Gemini">↻</button></div>
+    </div>
+    <button id="pinHudBtn" class="icon-btn" type="button" data-i18n="ext.pop_pin_btn" data-i18n-title="ext.pop_pin_tip" title="Ghim bảng nhỏ lên trang Gemini" aria-pressed="false">Ghim</button>
+    <button id="muteBtn" class="icon-btn" type="button" data-i18n-title="ext.pop_mute_tip" title="Bật/tắt âm báo" aria-pressed="false">🔔</button>
+    <label class="switch" data-i18n-title="ext.pop_master_tip" title="Bật/tắt tiện ích">
+      <input id="enabledToggle" type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <div class="row-info">
+        <strong data-i18n="ext.pop_auto_allow_title">Tự bấm xác nhận</strong>
+        <span class="hint" data-i18n="ext.pop_auto_allow_hint">Tự động bấm Cho phép trên Gemini Web</span>
+      </div>
+      <label class="switch">
+        <input id="autoAllowToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="sep"></div>
+    <div class="row" id="dangerRow">
+      <div class="row-info">
+        <strong data-i18n="ext.pop_danger_title">Lệnh CLI nhạy cảm</strong>
+        <span class="hint">agy_run, agy_sessions_clean</span>
+      </div>
+      <label class="switch switch-warn">
+        <input id="autoAllowDangerToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="sep"></div>
+    <div class="row" id="continueRow">
+      <div class="row-info">
+        <strong data-i18n="ext.pop_auto_cont_title">Tự gửi "Tiếp tục"</strong>
+        <span class="hint" data-i18n="ext.pop_auto_cont_hint">Tự chuyển giai đoạn sau 10–15s &amp; báo khi xong 100%</span>
+      </div>
+      <label class="switch switch-info">
+        <input id="autoContinueToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <section id="allowCard" class="card card-allow" hidden>
+    <div class="wf-head">
+      <strong id="allowTitle" data-i18n="ext.pop_allow_soon">Sắp bấm Cho phép</strong>
+      <span id="allowCd" class="wf-badge">0.0s</span>
+    </div>
+    <div id="allowLabel" class="wf-label"></div>
+  </section>
+
+  <section id="workflowCard" class="card card-wf" hidden>
+    <div class="wf-head">
+      <strong id="wfTitle" data-i18n="ext.pop_wf_title">Tiến độ tự động</strong>
+      <div class="wf-right">
+        <span id="wfStep" class="wf-badge">0/0</span>
+      </div>
+    </div>
+    <div class="wf-bar"><div id="wfFill" class="wf-fill"></div></div>
+    <div id="wfLabel" class="wf-label"></div>
+  </section>
+
+  <section id="pendingCard" class="card card-alert" hidden>
+    <div class="card-head">
+      <strong data-i18n="ext.pop_manual_title">Chờ duyệt tay</strong>
+      <span id="pendingCount" class="badge">0</span>
+    </div>
+    <ul id="pendingList" class="list"></ul>
+  </section>
+
+  <section id="mdSlotsCard" class="card card-slots">
+    <div id="mdSlotsList" class="slots-grid"></div>
+  </section>
+
+  <details id="logsDet" class="card logs-det">
+    <summary class="logs-sum">
+      <span data-i18n="ext.pop_logs_title">Nhật ký gần đây</span>
+      <span id="clicksBadge" class="clicks-badge">0 lượt</span>
+    </summary>
+    <div class="logs-bar">
+      <span class="hint" data-i18n="ext.pop_logs_hint">20 thao tác mới nhất</span>
+      <button id="clearLogsBtn" class="btn-link" type="button" data-i18n="ext.pop_clear_logs">Xóa</button>
+    </div>
+    <ul id="logsList" class="list logs-list"></ul>
+  </details>
+
+  <footer class="foot"><span data-i18n="ext.pop_footer_credit">Cyberpunk · Phát triển bởi Vestormer</span><img src="icons/author-logo.png" alt="Vestormer" class="foot-logo"></footer>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+  <script src="mdSlots.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+@layer components {
+
+.account-info-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  background-color: rgba(14, 15, 19, 0.72);
+  border: 1px solid var(--bg-border);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.account-quota-row {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.account-quota-row.is-empty {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.account-link-trigger {
+  flex-shrink: 0;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--bg-border-strong);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.account-link-trigger:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.account-actions .btn {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.account-actions .btn-delete-right {
+  margin-left: auto;
+}
+
+.account-link-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(20, 21, 26, 0.98);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.account-link-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.account-link-drawer .mini-link-box {
+  margin-top: 0;
+}
+
+.account-link-drawer .link-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+}

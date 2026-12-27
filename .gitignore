@@ -1,0 +1,10 @@
+Backup/
+Backup_*/
+app/node_modules/
+app/data/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.bak

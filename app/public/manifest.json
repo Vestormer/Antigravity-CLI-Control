@@ -1,0 +1,15 @@
+{
+  "name": "Antigravity CLI Control",
+  "short_name": "Antigravity CLI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#131313",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    {
+      "src": "/logo.png?v=4",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ]
+}

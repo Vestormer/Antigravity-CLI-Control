@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Galaxy Aurora Cyan Backdrop + Transparent Glass + Topbar + Chat + StarRing
+   ========================================================================== */
+
+html, body {
+  background-color: #060913 !important;
+}
+
+.galaxy-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #050812;
+  background-image:
+    radial-gradient(ellipse 68% 66% at 50% 52%, rgba(5, 8, 16, 0.34) 0%, rgba(5, 8, 16, 0.06) 75%, rgba(5, 8, 16, 0) 100%),
+    url("/galaxy-bg.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* CRITICAL: Keep shell layers transparent so .galaxy-stage is NEVER covered */
+.shell-body,
+.shell-main,
+#cli-main-pane {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+}
+
+#cli-main-pane {
+  padding: 20px 24px 36px !important;
+}
+
+#main-content.container {
+  max-width: 1260px !important;
+}
+
+/* Disable accidental blue drag-selection across UI, keeping ONLY chat messages & inputs selectable */
+#cli-main-pane,
+#cli-main-pane *,
+.shell-topbar,
+.shell-topbar *,
+#hub-host-pane,
+#hub-host-pane * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#cli-main-pane input,
+#cli-main-pane textarea,
+#cli-main-pane select,
+#cli-main-pane [contenteditable="true"],
+#hub-host-pane textarea,
+#hub-host-pane input,
+#hub-host-pane [contenteditable="true"],
+#hub-host-pane .hub-mock-messages,
+#hub-host-pane .hub-mock-messages *,
+#hub-host-pane .hub-msg-bubble,
+#hub-host-pane .hub-msg-bubble * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#cli-main-pane select,
+#cli-main-pane select * {
+  -webkit-user-drag: auto;
+  color-scheme: dark;
+}
+
+#cli-main-pane select option {
+  background: #0c172a;
+  color: #f0f7ff;
+}
+
+.hub-mock-messages {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding: 6px 4px;
+}
+
+.hub-mock-messages::-webkit-scrollbar,
+.cli-sessions-list::-webkit-scrollbar,
+.logs-box::-webkit-scrollbar {
+  display: none;
+}
+
+.cli-sessions-list,
+.logs-box {
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+body.is-vortex-active .hub-mock-messages,
+body.is-vortex-active .cli-sessions-list,
+body.is-vortex-active .logs-box,
+body.is-vortex-active .card,
+body.is-vortex-active #spirit-core-section,
+body.is-vortex-active #spirit-core-section .stage,
+body.is-vortex-active #accounts-section,
+body.is-vortex-active .accounts-grid,
+body.is-vortex-active .shell-topbar {
+  overflow: visible !important;
+}
+
+body.is-vortex-active .shell-topbar::before {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+body.is-vortex-active #cli-main-pane,
+body.is-vortex-active .shell-body,
+body.is-vortex-active .shell-main {
+  overflow-x: hidden !important;
+}
+
+body.is-vortex-active .hub-mock-stage {
+  overflow: hidden !important;
+}
+
+.hub-msg-row {
+  display: flex;
+  width: 100%;
+}
+
+.hub-msg-row.is-user {
+  justify-content: flex-end;
+}
+
+.hub-msg-row.is-assistant {
+  justify-content: flex-start;
+}
+
+.hub-msg-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: text;
+}
+
+.hub-msg-bubble.is-user {
+  background: rgba(34, 211, 238, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #f0f9ff;
+}
+
+.hub-msg-bubble.is-assistant {
+  background: rgba(12, 18, 32, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+/* Dynamic Aurora Topbar */
+.shell-topbar {
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+  background: rgba(8, 12, 22, 0.78) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.shell-topbar::before {
+  content: "";
+  position: absolute;
+  inset: -40% -25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(34, 211, 238, 0.24), transparent 46%),
+    radial-gradient(circle at 52% 40%, rgba(168, 85, 247, 0.18), transparent 52%),
+    radial-gradient(circle at 86% 55%, rgba(52, 211, 153, 0.18), transparent 46%);
+  animation: auroraBarDrift 14s ease-in-out infinite alternate;
+}
+
+.shell-topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(34, 211, 238, 0.65) 28%, rgba(168, 85, 247, 0.55) 55%, rgba(52, 211, 153, 0.6) 80%, transparent 100%);
+  opacity: 0.75;
+}
+
+.shell-topbar-left, .shell-topbar-right {
+  position: relative;
+  z-index: 2;
+}
+
+.shell-tab.is-active {
+  background: rgba(15, 23, 36, 0.78) !important;
+  border-color: rgba(56, 189, 248, 0.48) !important;
+  box-shadow: inset 0 -2px 0 #22d3ee, 0 0 14px rgba(34, 211, 238, 0.18) !important;
+}
+
+@keyframes auroraBarDrift {
+  0%   { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.78; }
+  50%  { transform: translate3d(3%, -4%, 0) scale(1.04); opacity: 1; }
+  100% { transform: translate3d(5%, 2%, 0) scale(1.01); opacity: 0.85; }
+}
+
+/* Transparent Dark-Glass Cards (0 backdrop-filter re-blur GPU load over animated nebula) */
+.card {
+  background: rgba(8, 14, 28, 0.54) !important;
+  border: 1px solid rgba(148, 163, 184, 0.20) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.link-box,
+.cli-stat-pill,
+.cli-sessions-list,
+.cli-session-row,
+.cli-sessions-toolbar .input-sm,
+.logs-box,
+.btn-secondary:not(#btn-open-tunnel-cfg):not(.is-active),
+.icon-btn,
+.auth-email-pill,
+.badge,
+.badge-pill:not(.is-ok) {
+  background: rgba(6, 11, 24, 0.36) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.btn-secondary:not(#btn-open-tunnel-cfg):not(.is-active):hover:not(:disabled),
+.icon-btn:hover:not(:disabled) {
+  background: rgba(24, 42, 76, 0.56) !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+}
+
+.btn-danger:not(.btn-danger-solid) {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(248, 113, 113, 0.34) !important;
+}
+
+.btn-danger:not(.btn-danger-solid):hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.24) !important;
+  border-color: rgba(248, 113, 113, 0.56) !important;
+}
+
+.log-row {
+  border-bottom-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+.app-footer {
+  background: transparent;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+/* 1Galaxy Indigo inside "Tên miền riêng" button & modal */
+#btn-open-tunnel-cfg {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(16, 20, 38, 0.70), rgba(26, 22, 52, 0.70)),
+    url("/galaxy-indigo.jpg") center center / cover no-repeat !important;
+  border: 1px solid rgba(139, 92, 246, 0.48) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.24);
+}
+
+#btn-open-tunnel-cfg:hover {
+  border-color: rgba(56, 189, 248, 0.75) !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.34);
+}
+
+#modal-tunnel-cfg .modal-panel {
+  background:
+    linear-gradient(180deg, rgba(8, 11, 22, 0.62), rgba(8, 10, 18, 0.76)),
+    url("/galaxy-indigo.jpg") center center / cover no-repeat !important;
+  border-color: rgba(139, 92, 246, 0.40) !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 36px rgba(99, 102, 241, 0.20);
+}
+
+#modal-tunnel-cfg .tunnel-step-box,
+#modal-tunnel-cfg .tunnel-paths-box {
+  background: rgba(9, 12, 22, 0.78) !important;
+}
+
+#tunnel-sub-input.tunnel-sub-field {
+  text-align: left !important;
+}
+
+#tunnel-zone-suffix,
+.tunnel-part-domain {
+  color: #f87171 !important;
+}
+
+#tunnel-zone-suffix.is-placeholder {
+  color: rgba(248, 113, 113, 0.72) !important;
+  animation: tunnelSuffixBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes tunnelSuffixBlink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.95; }
+}
+
+/* Antigravity CLI Chat & Plugin Host over Galaxy */
+#hub-host-pane,
+#hub-iframe,
+.plugin-frames,
+.plugin-frame {
+  position: relative;
+  background: transparent !important;
+}
+
+#plugin-host-pane {
+  background: rgba(5, 8, 18, 0.24) !important;
+}
+
+#hub-host-pane {
+  overflow: hidden;
+}
+
+#hub-overlay,
+#plugin-overlay {
+  background: rgba(5, 8, 18, 0.56) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.plugin-overlay-card {
+  background: rgba(11, 17, 34, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.modal-backdrop,
+.shutdown-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9995 !important;
+  background-color: rgba(5, 8, 18, 0.56) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.toast-container {
+  position: fixed !important;
+  z-index: 9997 !important;
+}
+
+.modal-panel {
+  background: rgba(11, 17, 34, 0.94) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+/* Header & Drain Gate inside Cyberpunk Spirit Core section */
+.cyber-core-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 14px 4px;
+}
+
+.cyber-core-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.cyber-core-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cyber-drain-wrap {
+  padding: 4px 14px 6px;
+}
+
+.cyber-reset-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #9cb4d4;
+}
+
+/* Inline Link drawer inside Account FX card */
+#accounts-section .account-link-drawer {
+  position: static;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(7, 13, 25, 0.86);
+  border: 1px solid rgba(142, 162, 255, 0.22);
+}
+
+#accounts-section .quick-save-banner {
+  margin-bottom: 12px;
+}
+
+/* 2Galaxy_FX_StarRing: rAF GPU-driven hold & burst + wall sparks + storm canvas */
+#spiritMotes {
+  z-index: 90;
+}
+
+#star-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.is-vortex-pulled {
+  animation: none !important;
+  transition: none !important;
+  will-change: transform;
+}
+
+/* Disable expensive compositor backdrop-blur on moving surfaces during storm */
+body.is-vortex-active .card,
+body.is-vortex-active .glass-panel,
+body.is-vortex-active .account-card,
+body.is-vortex-active .model-card,
+body.is-vortex-active .hub-msg-bubble,
+body.is-vortex-active .hub-mock-composer,
+body.is-vortex-active .hub-mock-sidebar,
+body.is-vortex-active .hub-mock-rightbar,
+body.is-vortex-active .shell-topbar,
+body.is-vortex-active .stage,
+body.is-vortex-active .portal-panel,
+body.is-vortex-active .tl-quota-card,
+body.is-vortex-active .preview-bar,
+body.is-vortex-active .af-toolbar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.vortex-recover {
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.fx-star-burst {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  contain: layout style paint;
+  background: url("/galaxy-ring.png") center center / contain no-repeat;
+}
+
+.is-star-loading::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  flex-shrink: 0;
+  background: url("/galaxy-ring.png") center center / contain no-repeat;
+  animation: starRingSpin 750ms linear infinite;
+}
+
+/* Pause offscreen tab & hidden window CSS animations -> 0% GPU idle */
+body:not(.spirit-cli-active) #cli-main-pane *,
+body:not(.spirit-cli-active) #cli-main-pane *::before,
+body:not(.spirit-cli-active) #cli-main-pane *::after,
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after,
+html.is-tab-hidden *,
+html.is-tab-hidden *::before,
+html.is-tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+#spirit-core-section .stage,
+.account-card { contain: layout paint; }
+body.is-vortex-active #spirit-core-section .stage,
+body.is-vortex-active .account-card { contain: none; }
+#cli-sessions-card,
+section[aria-labelledby="logs-heading"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+@keyframes starRingSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* === Auto-Clean Sessions Toggle (Cyberpunk Aurora Cyan) === */
+.cli-auto-clean-btn {
+  background: rgba(11, 18, 38, 0.72);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #cbd5e1;
+}
+.cli-auto-clean-btn:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: #eef6ff;
+}
+.cli-auto-clean-btn.is-active {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(34, 211, 238, 0.65);
+  color: #cffafe;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
+}
+.cli-auto-clean-btn.is-active .cli-auto-clean-dot {
+  background: #22d3ee;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.85);
+}

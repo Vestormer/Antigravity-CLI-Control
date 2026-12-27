@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060913">
+  <title>Antigravity CLI Control Cyberpunk</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/logo.png?v=4">
+  <link rel="shortcut icon" href="/favicon.ico?v=4">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/tokens-base.css">
+  <link rel="stylesheet" href="/styles/layout-topbar.css">
+  <link rel="stylesheet" href="/styles/badges.css">
+  <link rel="stylesheet" href="/styles/buttons.css">
+  <link rel="stylesheet" href="/styles/tunnel.css">
+  <link rel="stylesheet" href="/styles/banners-quota-drain.css">
+  <link rel="stylesheet" href="/styles/accounts-1.css">
+  <link rel="stylesheet" href="/styles/accounts-2.css">
+  <link rel="stylesheet" href="/styles/models-logs.css">
+  <link rel="stylesheet" href="/styles/modals.css">
+  <link rel="stylesheet" href="/styles/forms-toasts.css">
+  <link rel="stylesheet" href="/styles/sessions.css">
+  <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/sw-core.css">
+  <link rel="stylesheet" href="/acc-fx.css">
+  <link rel="stylesheet" href="/cyberpunk-theme.css">
+  <link rel="stylesheet" href="/styles/gfx-settings.css">
+</head>
+<body data-state="normal" data-fx="high" data-gfx-master="off" data-gfx-particles="off" data-gfx-ambient="off" data-gfx-energy="off" data-gfx-star-ring="off" data-gfx-blur="off" data-gfx-neon="off" class="spirit-cli-active">
+  <div class="galaxy-stage" aria-hidden="true"></div>
+  <div class="spirit-motes" id="spiritMotes" aria-hidden="true"></div>
+  <canvas id="rain-canvas" aria-hidden="true"></canvas>
+  <canvas id="transfer-canvas" aria-hidden="true"></canvas>
+  <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content" data-i18n="ui.skip_to_main">Chuyển tới nội dung chính</a>
+
+  <header class="shell-topbar">
+    <div class="shell-topbar-left">
+      <div class="shell-tabs" role="tablist" aria-label="Điều hướng chính" data-i18n-aria="ui.nav_main_aria">
+        <button type="button" id="tab-cli" class="shell-tab is-active" role="tab" aria-selected="true">
+          <img class="shell-tab-icon" src="/logo.png?v=4" alt="">
+          <span>Antigravity CLI Control</span>
+        </button>
+        <div id="shell-plugin-tabs" class="shell-plugin-tabs"></div>
+        <button type="button" id="tab-hub" class="shell-tab" role="tab" aria-selected="false">
+          <svg class="shell-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Antigravity CLI Chat</span>
+          <span id="hub-status-dot" class="hub-status-dot" title="Chưa kiểm tra" data-i18n-title="ui.hub_unchecked" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button type="button" id="btn-plugin-reload" class="shell-icon-btn hidden" title="Tải lại" aria-label="Tải lại" data-i18n-title="ui.reload" data-i18n-aria="ui.reload">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 7.5a5.5 5.5 0 1 0-1.3 4.1"/><path d="M13.5 3.5v4h-4"/></svg>
+      </button>
+    </div>
+    <div class="shell-topbar-right">
+      <span id="tunnel-badge" class="badge badge-connecting" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="tunnel-status-text" data-i18n="ui.tunnel_connecting">Đang kết nối Tunnel</span>
+      </span>
+      <button type="button" id="btn-open-settings" class="btn btn-secondary btn-sm" title="Cài đặt đồ họa Cyberpunk" aria-label="Cài đặt" data-i18n-title="ui.settings_gfx_title" data-i18n-aria="ui.settings">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.38 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.26.38-1.51 1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span data-i18n="ui.settings">Cài đặt</span>
+      </button>
+      <button type="button" id="btn-minimize-tray" class="btn btn-secondary btn-sm" title="Thu nhỏ xuống khay hệ thống (cầu nối vẫn chạy ngầm)" data-i18n-title="ui.minimize_tray_title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+        <span>Thu khay</span>
+      </button>
+      <button type="button" id="btn-restart-tunnel" class="btn btn-secondary btn-sm">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 5v4h4m-4 4a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+        <span>Restart Tunnel</span>
+      </button>
+      <button type="button" id="btn-shutdown" class="btn btn-danger btn-sm">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9m6.36-5.36a9 9 0 1 1-12.72 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+        <span data-i18n="ui.btn_stop">Tắt</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell-body">
+    <div class="shell-main">
+      <div id="cli-main-pane">
+        <main id="main-content" class="container">
+          <div id="alert-banner" class="banner hidden" role="alert" aria-live="assertive"></div>
+
+          <section class="card" aria-labelledby="auto-link-heading">
+            <div class="card-header">
+              <div>
+                <span class="caption-3 section-kicker" data-i18n="ui.recommended">Khuyên dùng</span>
+                <h2 id="auto-link-heading" class="title-1" data-i18n="ui.auto_link_title">Link Auto tổng</h2>
+              </div>
+              <div class="card-actions">
+                <button type="button" id="btn-copy-auto" class="btn btn-primary button-md" disabled>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+                  <span id="copy-auto-label" data-i18n="ui.copy_link">Sao chép Link</span>
+                </button>
+                <button type="button" id="btn-open-tunnel-cfg" class="btn btn-secondary button-md">
+                  <span data-i18n="ui.custom_domain">Tên miền riêng</span>
+                </button>
+                <button type="button" id="btn-rotate-auto" class="btn btn-secondary button-md">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+                  <span data-i18n="ui.rotate_token">Đổi Token</span>
+                </button>
+              </div>
+            </div>
+            <div class="link-box">
+              <code id="auto-link-url" class="mono link-text" data-i18n="ui.tunnel_waiting_url">Đang chờ URL từ Cloudflare Tunnel...</code>
+              <button type="button" id="btn-toggle-auto-link" class="icon-btn" title="Hiện token" aria-label="Hiện token" data-i18n-title="ui.show_token" data-i18n-aria="ui.show_token" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+              </button>
+            </div>
+            <div class="link-meta-row">
+              <span id="tunnel-mode-pill" class="badge-pill" data-i18n="ui.tunnel_mode_quick">Link ngẫu nhiên (TryCloudflare)</span>
+              <p class="caption-2 muted-text" data-i18n="ui.auto_link_hint">Dán vào Gemini Web: Trình kết nối &#8594; Tuỳ chỉnh &#8594; Dán link &#8594; Lưu</p>
+            </div>
+          </section>
+
+          <section class="card" id="spirit-core-section" aria-labelledby="quota-heading">
+            <div class="cyber-core-bar">
+              <div>
+                <div class="cyber-core-meta">
+                  <h2 id="quota-heading" class="title-1" data-i18n="ui.quota_models_title">Quota &amp; Tùy chọn model</h2>
+                  <span class="caption-2 muted-text" data-i18n="ui.agy_status_label">Trạng thái agy:</span>
+                  <strong id="agy-auth-status" class="auth-label caption-1" data-i18n="ui.checking">Đang kiểm tra</strong>
+                  <span id="agy-auth-email" class="mono caption-5 auth-email-pill hidden"></span>
+                  <button type="button" id="btn-toggle-email" class="icon-btn icon-btn-xs hidden" title="Ẩn bớt email" aria-label="Ẩn bớt email" data-i18n-title="ui.hide_email" data-i18n-aria="ui.hide_email"></button>
+                </div>
+              </div>
+              <div class="cyber-core-actions">
+                <button type="button" id="btn-scan-models" class="btn btn-secondary btn-sm">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 5v4h4m-4 4a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+                  <span data-i18n="ui.scan_models">Quét model</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="cyber-drain-wrap">
+              <div id="drain-gate" class="drain-panel hidden" aria-live="polite">
+                <div class="drain-top">
+                  <div>
+                    <span class="caption-3" data-i18n="ui.drain_active">Drain Gate đang hoạt động</span>
+                    <p id="drain-stage-text" class="body-5" data-i18n="ui.drain_preparing">Đang chuẩn bị chuyển tài khoản</p>
+                  </div>
+                  <button type="button" id="btn-cancel-switch" class="btn btn-danger btn-sm" data-i18n="ui.cancel_switch">Hủy chuyển</button>
+                </div>
+                <div class="drain-steps">
+                  <span class="drain-step" data-step="draining" data-i18n="ui.drain_step_1">1. Chờ lệnh xong</span>
+                  <span class="drain-step" data-step="logging_out" data-i18n="ui.drain_step_2">2. Đăng xuất</span>
+                  <span class="drain-step" data-step="waiting_login" data-i18n="ui.drain_step_3">3. Chờ Gmail mới</span>
+                  <span class="drain-step" data-step="refreshing" data-i18n="ui.drain_step_4">4. Làm mới Quota</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-shell">
+              <main class="stage" id="stage">
+                <svg id="wings-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+                <canvas id="water-canvas" aria-hidden="true"></canvas>
+
+                <div class="ui-grid">
+                  <section class="wing-col col-left" aria-label="Nhanh (fast)" data-i18n-aria="ui.tier_fast">
+                    <div class="col-heading"><span class="heading-line"></span><span data-i18n="ui.tier_fast">Nhanh (fast)</span></div>
+
+                    <div class="model-card" data-slot="left-low" data-side="left" data-group="Nhanh" data-tier="low" data-tier-label="LOW">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-low">LOW</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Helium (Low)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+
+                    <div class="model-card" data-slot="left-medium" data-side="left" data-group="Nhanh" data-tier="medium" data-tier-label="MEDIUM">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-medium">MEDIUM</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Hydrogen (Medium)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+
+                    <div class="model-card" data-slot="left-high" data-side="left" data-group="Nhanh" data-tier="high" data-tier-label="HIGH">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-high">HIGH</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Hydrogen (High)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+
+                    <div class="model-card" data-slot="left-extra-high" data-side="left" data-group="Nhanh" data-tier="extra-high" data-tier-label="EXTRA HIGH">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-extra-high">EXTRA HIGH</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Hydrogen (Xhigh)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="center-col" aria-label="Core Quota">
+                    <div class="core-top">
+                      <h3 class="core-title" data-i18n="ui.quota_current">Quota hiện tại</h3>
+                      <div class="core-account" id="accountLabel" data-i18n="ui.loading">Đang tải...</div>
+                      <div class="mini-ring-pill pill-week">
+                        <span class="pill-dot is-week"></span>
+                        <span data-i18n="ui.gemini_week">Gemini Tuần</span>
+                        <span class="val tabular" id="pillWeekVal">--%</span>
+                      </div>
+                    </div>
+
+                    <div class="ring-container" id="ringContainer">
+                      <svg id="core-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="gradWeekDyn" x1="0%" y1="0%" x2="100%" y2="100%"><stop id="gradWeekStop0" offset="0%" stop-color="#5c6ef0"/><stop id="gradWeekStop1" offset="100%" stop-color="#8ea2ff"/></linearGradient>
+                          <linearGradient id="gradHourDyn" x1="0%" y1="0%" x2="100%" y2="100%"><stop id="gradHourStop0" offset="0%" stop-color="#0ea5c6"/><stop id="gradHourStop1" offset="100%" stop-color="#33e1f7"/></linearGradient>
+                        </defs>
+                        <g class="orbit-cw">
+                          <circle cx="130" cy="130" r="118" fill="none" stroke="rgba(125,190,245,0.22)" stroke-width="1.1" stroke-dasharray="6 10"/>
+                          <circle cx="130" cy="12" r="5.4" fill="#8ea2ff" opacity="0.34"/><circle cx="130" cy="12" r="2.4" fill="#e0e7ff"/>
+                          <circle cx="130" cy="248" r="4.4" fill="#5c6ef0" opacity="0.34"/><circle cx="130" cy="248" r="1.9" fill="#c7d2fe"/>
+                        </g>
+                        <circle cx="130" cy="130" r="106" fill="none" stroke="rgba(142,162,255,0.08)" stroke-width="16"/>
+                        <circle cx="130" cy="130" r="106" fill="none" stroke="rgba(120,170,225,0.14)" stroke-width="9"/>
+                        <path id="arcWeek" class="ring-progress" fill="none" stroke="url(#gradWeekDyn)" stroke-width="9" stroke-linecap="round"/>
+                        <g class="orbit-ccw">
+                          <circle cx="130" cy="130" r="94" fill="none" stroke="rgba(125,211,252,0.24)" stroke-width="1" stroke-dasharray="2 8" stroke-linecap="round"/>
+                          <circle cx="130" cy="36" r="4.8" fill="#33e1f7" opacity="0.36"/><circle cx="130" cy="36" r="2.0" fill="#e0f2fe"/>
+                        </g>
+                        <circle cx="130" cy="130" r="82" fill="none" stroke="rgba(51,225,247,0.08)" stroke-width="16"/>
+                        <circle cx="130" cy="130" r="82" fill="none" stroke="rgba(120,170,225,0.14)" stroke-width="9"/>
+                        <path id="arcHour" class="ring-progress" fill="none" stroke="url(#gradHourDyn)" stroke-width="9" stroke-linecap="round"/>
+                        <g aria-hidden="true">
+                          <line x1="130" y1="18" x2="130" y2="30" stroke="rgba(224,242,254,0.85)" stroke-width="2" stroke-linecap="round"/>
+                          <line x1="130" y1="43" x2="130" y2="53" stroke="rgba(224,242,254,0.75)" stroke-width="1.8" stroke-linecap="round"/>
+                          <line x1="231" y1="130" x2="241" y2="130" stroke="rgba(148,197,255,0.34)" stroke-width="1.3" stroke-linecap="round"/>
+                          <line x1="208" y1="130" x2="216" y2="130" stroke="rgba(148,197,255,0.28)" stroke-width="1.2" stroke-linecap="round"/>
+                          <line x1="130" y1="231" x2="130" y2="241" stroke="rgba(148,197,255,0.34)" stroke-width="1.3" stroke-linecap="round"/>
+                          <line x1="130" y1="208" x2="130" y2="216" stroke="rgba(148,197,255,0.28)" stroke-width="1.2" stroke-linecap="round"/>
+                          <line x1="19" y1="130" x2="29" y2="130" stroke="rgba(148,197,255,0.34)" stroke-width="1.3" stroke-linecap="round"/>
+                          <line x1="44" y1="130" x2="52" y2="130" stroke="rgba(148,197,255,0.28)" stroke-width="1.2" stroke-linecap="round"/>
+                        </g>
+                        <g id="emitterWeek" class="emitter-group"><circle id="emitterWeekPulse" class="emitter-pulse" r="8" fill="none" stroke="#8ea2ff" stroke-width="1.8"/><circle r="10.5" fill="rgba(142,162,255,0.16)"/><circle id="emitterWeekHalo" r="6.8" fill="rgba(142,162,255,0.45)"/><circle id="emitterWeekCore" r="3.4" fill="#eef2ff"/></g>
+                        <g id="emitterHour" class="emitter-group"><circle id="emitterHourPulse" class="emitter-pulse is-hour" r="8.5" fill="none" stroke="#33e1f7" stroke-width="2"/><circle r="11" fill="rgba(51,225,247,0.16)"/><circle id="emitterHourHalo" r="7.2" fill="rgba(51,225,247,0.48)"/><circle id="emitterHourCore" r="3.7" fill="#ffffff"/></g>
+                      </svg>
+                      <div class="ring-center-overlay">
+                        <div class="metric-label week-color" data-i18n="ui.metric_week">TUẦN</div>
+                        <div class="metric-value week-color tabular" id="coreWeekVal">--%</div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-label hour-color" data-i18n="ui.metric_5h">5 GIỜ</div>
+                        <div class="metric-value hour-color tabular" id="coreHourVal">--%</div>
+                        <div class="glitch-lines" aria-hidden="true"></div>
+                      </div>
+                      <div class="glitch-tag mono" id="glitchTag">NO SIGNAL</div>
+                    </div>
+
+                    <div class="core-bottom">
+                      <div class="mini-ring-pill pill-hour">
+                        <span class="pill-dot is-hour"></span>
+                        <span data-i18n="ui.gemini_5h">Gemini 5 Giờ</span>
+                        <span class="val tabular" id="pillHourVal">--%</span>
+                      </div>
+                      <div class="status-chip" id="statusChip">
+                        <span class="status-dot"></span>
+                        <span class="status-text" id="statusChipText" data-i18n="cyber.waiting_energy">Chờ truyền năng lượng</span>
+                      </div>
+                      <div class="cyber-reset-row">
+                        <span><span data-i18n="ui.label_5h">5 giờ:</span> <strong id="quota-5h-reset" data-i18n="ui.no_data">Chưa có dữ liệu</strong></span>
+                        <span><span data-i18n="ui.label_week">Tuần:</span> <strong id="quota-week-reset" data-i18n="ui.no_data">Chưa có dữ liệu</strong></span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="wing-col col-right" aria-label="Nâng cao (advanced)" data-i18n-aria="ui.tier_advanced">
+                    <div class="col-heading"><span data-i18n="ui.tier_advanced">Nâng cao (advanced)</span><span class="heading-line"></span></div>
+
+                    <div class="model-card" data-slot="right-low" data-side="right" data-group="Nâng cao" data-tier="low" data-tier-label="LOW">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-low">LOW</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Neon (Low)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+
+                    <div class="model-card" data-slot="right-medium" data-side="right" data-group="Nâng cao" data-tier="medium" data-tier-label="MEDIUM">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-medium">MEDIUM</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Neon (Medium)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+
+                    <div class="model-card" data-slot="right-high" data-side="right" data-group="Nâng cao" data-tier="high" data-tier-label="HIGH">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-high">HIGH</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Neon (High)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+
+                    <div class="model-card" data-slot="right-extra-high" data-side="right" data-group="Nâng cao" data-tier="extra-high" data-tier-label="EXTRA HIGH">
+                      <div class="card-fx-clip"><span class="inner-wash"></span></div><span class="energy-runner"></span>
+                      <div class="card-content">
+                        <div class="card-head"><span class="tier-badge tier-extra-high">EXTRA HIGH</span></div>
+                        <select class="sr-only-select" tabindex="-1" aria-hidden="true" data-default="Gemini Neon (Xhigh)"></select>
+                        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="trigger-label">--</span><svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <canvas id="arc-canvas" aria-hidden="true"></canvas>
+              </main>
+            </div>
+          </section>
+
+          <section class="glass-panel" id="accounts-section" aria-labelledby="accountsTitle">
+            <div class="panel-head">
+              <div class="title-group">
+                <h2 class="panel-title" id="accountsTitle" data-i18n="ui.accounts_title">Tài khoản Google đã lưu</h2>
+                <span class="count-pill tabular" id="accountsCount">0 hồ sơ</span>
+              </div>
+              <button type="button" class="btn-primary-ice" id="addAccountBtn">
+                <span data-i18n="ui.add_google_account_btn">+ Thêm tài khoản Google</span>
+              </button>
+            </div>
+
+            <div id="quick-save-banner" class="quick-save-banner hidden">
+              <div class="quick-save-info">
+                <span class="caption-3 quick-save-title" data-i18n="ui.unsaved_account_banner">Phát hiện tài khoản Google đang đăng nhập chưa lưu</span>
+                <span id="quick-save-email" class="mono caption-5 muted-text"></span>
+              </div>
+              <button type="button" id="btn-quick-save" class="btn btn-primary btn-sm" data-i18n="ui.save_current_session">Lưu phiên hiện tại</button>
+            </div>
+
+            <div class="accounts-grid" id="accountsGrid"></div>
+          </section>
+
+          <section class="card" id="cli-sessions-card" aria-labelledby="cli-sessions-heading">
+            <div class="card-header">
+              <div>
+                <h2 id="cli-sessions-heading" class="title-1" data-i18n="ui.cli_sessions_title">Phiên hội thoại CLI</h2>
+                <p class="caption-2 muted-text" data-i18n="ui.cli_sessions_sub">Quản lý mọi phiên cục bộ của Antigravity CLI (phiên giữ lại sau khi chạy MCP sẽ tự đồng bộ sang Antigravity CLI Chat) và luôn bảo vệ phiên active.</p>
+              </div>
+              <div class="cli-sessions-actions">
+                <button type="button" id="btn-toggle-auto-clean-sessions" class="btn btn-secondary btn-sm cli-auto-clean-btn" aria-pressed="false" title="Khi bật, phiên CLI vừa chạy xong thành công sẽ tự động xóa (đồng bộ cả Antigravity CLI Chat), trừ khi chatbot chủ động giữ lại để hỏi nối tiếp. Luôn bảo vệ phiên active." data-i18n-title="ui.auto_clean_tooltip"><span class="cli-auto-clean-dot" aria-hidden="true"></span><span id="txt-auto-clean-sessions" data-i18n="ui.auto_clean_off">Tự động xóa: Tắt</span></button>
+                <button type="button" id="btn-refresh-cli-sessions" class="btn btn-secondary btn-sm" data-i18n="ui.refresh">Làm mới</button>
+                <button type="button" id="btn-clean-idle-sessions" class="btn btn-danger btn-sm" data-i18n="ui.clean_all_idle" disabled>Xóa tất cả phiên idle</button>
+              </div>
+            </div>
+            <div class="cli-sessions-stats">
+              <div class="cli-stat-pill is-idle"><span class="caption-3 muted-text">Idle</span><strong id="cli-sessions-idle">—</strong></div>
+              <div class="cli-stat-pill is-active"><span class="caption-3 muted-text" data-i18n="ui.stat_active_protected">Active (được bảo vệ)</span><strong id="cli-sessions-active">—</strong></div>
+              <div class="cli-stat-pill"><span class="caption-3 muted-text" data-i18n="ui.stat_total_sessions">Tổng phiên</span><strong id="cli-sessions-total">—</strong></div>
+              <div class="cli-stat-pill"><span class="caption-3 muted-text" data-i18n="ui.stat_size">Dung lượng</span><strong id="cli-sessions-size">—</strong></div>
+            </div>
+            <div class="cli-sessions-toolbar">
+              <input id="cli-sessions-search" type="search" class="input input-sm" placeholder="Tìm theo tiêu đề hoặc mã phiên..." aria-label="Tìm phiên CLI" data-i18n-placeholder="ui.search_sessions_placeholder" data-i18n-aria="ui.search_sessions_aria">
+              <div class="cli-filter-group" role="group" aria-label="Lọc trạng thái phiên CLI" data-i18n-aria="ui.filter_sessions_aria">
+                <button type="button" class="btn btn-secondary btn-xs is-active" data-cli-filter="all" data-i18n="ui.filter_all">Tất cả</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-cli-filter="active">Active</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-cli-filter="idle">Idle</button>
+              </div>
+              <span id="cli-sessions-visible-count" class="caption-4 muted-text mono">0 phiên</span>
+            </div>
+            <div id="cli-sessions-list" class="cli-sessions-list" aria-live="polite"></div>
+          </section>
+
+          <section class="card" aria-labelledby="logs-heading">
+            <div class="card-header">
+              <div>
+                <h2 id="logs-heading" class="title-1" data-i18n="ui.logs_title">Nhật ký Realtime</h2>
+                <p class="caption-2 muted-text" data-i18n="ui.logs_sub">Luồng sự kiện trực tiếp từ cầu nối MCP</p>
+              </div>
+              <span id="sse-badge" class="badge badge-connecting">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="sse-status-text" data-i18n="ui.sse_connecting">Đang kết nối SSE</span>
+              </span>
+            </div>
+            <div id="logs-container" class="logs-box mono" aria-live="polite">
+              <div class="empty-state"><p class="body-5" data-i18n="ui.logs_empty">Chưa có nhật ký hoạt động nào.</p></div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="app-footer">
+          <img src="/author-logo.png?v=2" alt="Vestormer" class="footer-logo">
+          <span data-i18n="ui.footer_credit">Antigravity CLI Control Cyberpunk · Phát triển bởi Vestormer</span>
+        </footer>
+      </div>
+
+      <div id="plugin-host-pane" class="hidden">
+        <div id="plugin-frames" class="plugin-frames"></div>
+        <div id="plugin-overlay" class="hidden">
+          <div class="plugin-overlay-card">
+            <p id="plugin-overlay-msg" data-i18n="ui.plugin_offline_default">Plugin hiện ngoại tuyến hoặc không phản hồi.</p>
+            <div class="hub-overlay-actions">
+              <button type="button" id="btn-plugin-retry" class="btn btn-secondary btn-sm" data-i18n="ui.retry">Thử lại</button>
+              <a id="btn-plugin-external" class="btn btn-secondary btn-sm hidden" href="#" target="_blank" rel="noopener" data-i18n="ui.open_external_tab">Mở tab ngoài</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hub-host-pane" class="hidden">
+        <iframe id="hub-iframe" allow="microphone; clipboard-read; clipboard-write" title="Chat Agent"></iframe>
+        <div id="hub-overlay" class="hidden">
+          <div class="plugin-overlay-card">
+            <p id="hub-overlay-msg" data-i18n="ui.hub_not_running">Chat Agent chưa chạy.</p>
+            <div class="hub-overlay-actions hidden">
+              <button type="button" id="btn-hub-start" class="btn btn-primary btn-sm" data-i18n="ui.hub_start">Khởi động</button>
+              <button type="button" id="btn-hub-restart" class="btn btn-secondary btn-sm" data-i18n="ui.hub_restart">Khởi động lại</button>
+              <a id="btn-hub-open-external" class="btn btn-secondary btn-sm hidden" href="/hub-app/" target="_blank" rel="noopener" data-i18n="ui.open_external_tab">Mở tab ngoài</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-add-account" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="add-acc-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="add-acc-title" class="title-1" data-i18n="ui.add_acc_title">Thêm tài khoản Google</h2>
+          <p class="caption-2 muted-text" data-i18n="ui.add_acc_sub">Chọn cách thêm hoặc liên kết hồ sơ tài khoản Google</p>
+        </div>
+        <button type="button" class="icon-btn close-modal" data-close="modal-add-account" aria-label="Đóng hộp thoại" data-i18n-aria="ui.close_dialog_aria">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+        </button>
+      </div>
+      <form id="form-add-account" class="modal-body" novalidate>
+        <div class="option-list" role="radiogroup" aria-label="Chế độ thêm tài khoản Google" data-i18n-aria="ui.add_acc_mode_aria">
+          <label id="option-link-current" class="option-card hidden">
+            <input type="radio" name="addMode" value="link_current" class="sr-only">
+            <span class="option-radio" aria-hidden="true"></span>
+            <div class="option-content">
+              <div class="option-title-row">
+                <span class="body-4" data-i18n="ui.add_acc_opt_current_title">Lưu tài khoản Google đang đăng nhập</span>
+                <span class="badge-pill badge-recommended" data-i18n="ui.recommended">Khuyên dùng</span>
+              </div>
+              <span class="caption-5 muted-text option-desc" data-i18n="ui.add_acc_opt_current_desc">Liên kết trực tiếp phiên agy hiện tại và cấp link MCP riêng ngay lập tức.</span>
+            </div>
+          </label>
+          <label id="option-login-now" class="option-card">
+            <input type="radio" name="addMode" value="login_now" class="sr-only" checked>
+            <span class="option-radio" aria-hidden="true"></span>
+            <div class="option-content">
+              <div class="option-title-row">
+                <span class="body-4" data-i18n="ui.add_acc_opt_login_title">Đăng nhập tài khoản Google khác</span>
+                <span id="badge-login-recommended" class="badge-pill badge-recommended" data-i18n="ui.recommended">Khuyên dùng</span>
+              </div>
+              <span class="caption-5 muted-text option-desc" data-i18n="ui.add_acc_opt_login_desc">Chuyển phiên an toàn qua Drain Gate, đăng xuất phiên cũ, mở trình duyệt Google và tự tạo/gộp hồ sơ.</span>
+            </div>
+          </label>
+          <label id="option-profile-only" class="option-card">
+            <input type="radio" name="addMode" value="profile_only" class="sr-only">
+            <span class="option-radio" aria-hidden="true"></span>
+            <div class="option-content">
+              <div class="option-title-row"><span class="body-4" data-i18n="ui.add_acc_opt_reserve_title">Tạo sẵn hồ sơ dự phòng</span></div>
+              <span class="caption-5 muted-text option-desc" data-i18n="ui.add_acc_opt_reserve_desc">Lưu tên, email và tạo trước mã token, chưa đổi phiên agy hiện tại.</span>
+            </div>
+          </label>
+        </div>
+        <div class="field">
+          <label for="acc-name-input" class="caption-1" data-i18n="ui.acc_name_label">Tên gợi nhớ</label>
+          <input id="acc-name-input" type="text" class="input" placeholder="Ví dụ: Tài khoản công việc" data-i18n-placeholder="ui.acc_name_placeholder" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="acc-email-input" class="caption-1">Email Google</label>
+          <input id="acc-email-input" type="email" class="input" placeholder="ten@gmail.com">
+          <span id="acc-email-hint" class="caption-5 muted-text hidden" data-i18n="ui.acc_email_auto_hint">Email được lấy tự động từ phiên agy đang đăng nhập.</span>
+        </div>
+        <p id="add-acc-error" class="form-error hidden" role="alert"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary button-md close-modal" data-close="modal-add-account" data-i18n="ui.cancel">Hủy</button>
+          <button type="submit" id="btn-submit-account" class="btn btn-primary button-md" data-i18n="ui.continue">Tiếp tục</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-rename-account" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rename-acc-title">
+    <div class="modal-panel modal-sm">
+      <div class="modal-header">
+        <div><h2 id="rename-acc-title" class="title-1" data-i18n="ui.rename_acc_title">Đổi tên tài khoản Google</h2><p class="caption-2 muted-text" data-i18n="ui.rename_acc_sub">Cập nhật tên gợi nhớ hiển thị trong danh sách</p></div>
+        <button type="button" class="icon-btn close-modal" data-close="modal-rename-account" aria-label="Đóng hộp thoại" data-i18n-aria="ui.close_dialog_aria">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+        </button>
+      </div>
+      <form id="form-rename-account" class="modal-body" novalidate>
+        <div class="field"><label for="rename-acc-input" class="caption-1" data-i18n="ui.rename_acc_label">Tên tài khoản mới</label><input id="rename-acc-input" type="text" class="input" placeholder="Nhập tên gợi nhớ mới" data-i18n-placeholder="ui.rename_acc_placeholder" maxlength="60" required></div>
+        <p id="rename-acc-error" class="form-error hidden" role="alert"></p>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary button-md close-modal" data-close="modal-rename-account" data-i18n="ui.cancel">Hủy</button><button type="submit" id="btn-save-rename" class="btn btn-primary button-md" data-i18n="ui.save_new_name">Lưu tên mới</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-tunnel-cfg" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tunnel-cfg-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div><h2 id="tunnel-cfg-title" class="title-1" data-i18n="ui.tunnel_cfg_title">Cấu hình tên miền Cloudflare Tunnel</h2><p class="caption-2 muted-text" data-i18n="ui.tunnel_cfg_sub">Dùng link ngẫu nhiên miễn phí hoặc gắn tên miền cố định của riêng bạn</p></div>
+        <button type="button" class="icon-btn close-modal" data-close="modal-tunnel-cfg" aria-label="Đóng hộp thoại" data-i18n-aria="ui.close_dialog_aria">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+        </button>
+      </div>
+      <form id="form-tunnel-named" class="modal-body" novalidate>
+        <div class="tunnel-step-box">
+          <div class="tunnel-step-head"><span class="caption-1" data-i18n="ui.tunnel_step1_title">Bước 1 · Xác thực Cloudflare</span><span id="cf-cert-status" class="badge-pill" data-i18n="ui.not_signed_in">Chưa đăng nhập</span></div>
+          <p class="caption-2 muted-text" data-i18n-html="ui.tunnel_step1_desc_html">Mở trình duyệt đăng nhập Cloudflare, bấm chọn tên miền bạn đã mua rồi nhấn <strong>Authorize</strong>. Hệ thống sẽ tự khóa đúng tên miền đó cho Bước 2.</p>
+          <div class="tunnel-step-actions"><button type="button" id="btn-cf-login" class="btn btn-secondary btn-sm" data-i18n="ui.cf_login_btn">Đăng nhập Cloudflare</button></div>
+        </div>
+        <div class="tunnel-step-box">
+          <span class="caption-1" data-i18n="ui.tunnel_step2_title">Bước 2 · Đặt tiền tố tên miền cố định</span>
+          <div class="field">
+            <label for="tunnel-sub-input" class="caption-2" data-i18n="ui.tunnel_step2_label">Tiền tố tự đặt &amp; Tên miền đã khóa theo chứng chỉ</label>
+            <div class="tunnel-split-input">
+              <input id="tunnel-sub-input" type="text" class="input mono tunnel-sub-field" placeholder="mcp" autocomplete="off" required>
+              <span id="tunnel-zone-suffix" class="mono tunnel-zone-suffix is-placeholder">.vestormer.vn</span>
+            </div>
+            <table class="tunnel-guide-table caption-5">
+              <tbody>
+                <tr><td><code class="mono tunnel-part-prefix">mcp / ai / cli</code></td><td class="muted-text" data-i18n="ui.tunnel_prefix_help">Tiền tố bên trái: tự nhập tùy ý theo sở thích</td></tr>
+                <tr><td><code class="mono tunnel-part-domain">vestormer.vn</code></td><td class="muted-text" data-i18n="ui.tunnel_domain_help">Phần đuôi cố định theo domain bạn đã Authorize</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tunnel-paths-box caption-5 muted-text">
+          <div><span data-i18n="ui.tunnel_app_cfg_label">Cấu hình ứng dụng</span> (<code class="mono">config.json</code>, <code class="mono">tunnel-config.yml</code>): <code id="tunnel-cfg-data-dir" class="mono"></code></div>
+          <div><span data-i18n="ui.tunnel_cf_cert_label">Chứng chỉ Cloudflare</span> (<code class="mono">cert.pem</code>, <code class="mono">&lt;id&gt;.json</code>): <code id="tunnel-cfg-cf-dir" class="mono"></code></div>
+        </div>
+        <p id="tunnel-cfg-error" class="form-error hidden" role="alert"></p>
+        <div class="modal-footer">
+          <button type="button" id="btn-tunnel-use-quick" class="btn btn-secondary button-md hidden" data-i18n="ui.use_quick_tunnel">Dùng Link ngẫu nhiên</button>
+          <button type="button" class="btn btn-secondary button-md close-modal" data-close="modal-tunnel-cfg" data-i18n="ui.close">Đóng</button>
+          <button type="submit" id="btn-save-tunnel-named" class="btn btn-primary button-md" data-i18n="ui.bind_domain_connect">Gắn tên miền &amp; Kết nối</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-panel modal-sm confirm-panel">
+      <div class="confirm-header">
+        <div id="confirm-icon-wrap" class="confirm-icon confirm-icon-warning" aria-hidden="true"></div>
+        <div class="confirm-text-col"><h2 id="confirm-title" class="title-1" data-i18n="ui.confirm_action">Xác nhận thao tác</h2><p id="confirm-message" class="caption-2 muted-text"></p></div>
+      </div>
+      <div class="modal-footer"><button type="button" id="confirm-cancel-btn" class="btn btn-secondary button-md" data-i18n="ui.cancel">Hủy</button><button type="button" id="confirm-ok-btn" class="btn btn-danger button-md" data-i18n="ui.confirm">Xác nhận</button></div>
+    </div>
+  </div>
+
+  <div id="shutdown-overlay" class="shutdown-overlay hidden" role="status" aria-live="polite">
+    <div class="plugin-overlay-card">
+      <p id="shutdown-overlay-msg" data-i18n="ui.shutdown_overlay_msg">Antigravity CLI Control Cyberpunk đã tắt hoàn toàn — bạn có thể đóng cửa sổ này.</p>
+      <button type="button" id="btn-close-window" class="btn btn-secondary btn-sm" data-i18n="ui.close_window">Đóng cửa sổ</button>
+    </div>
+  </div>
+
+  <canvas id="star-fx-canvas" aria-hidden="true"></canvas>
+  <div id="dropdown-portal" role="dialog" aria-hidden="true"><div class="portal-panel" id="portalPanel"></div></div>
+  <div class="af-toast-stack" id="afToastStack" aria-live="polite"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/sw-core.js" defer></script>
+  <script src="/acc-fx.js" defer></script>
+  <script src="/star-ring.js" defer></script>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

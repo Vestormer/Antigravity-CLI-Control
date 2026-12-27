@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Click Confirm Cyberpunk – Chatbot & CLI",
+  "short_name": "Auto Confirm",
+  "version": "1.0.0",
+  "author": "Vestormer",
+  "description": "Tự động bấm xác nhận cho phép trên Gemini Web cho Chatbot & CLI.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "http://127.0.0.1:50101/*"
+  ],
+  "icons": {
+    "16": "icons/icon-128.png",
+    "32": "icons/icon-128.png",
+    "48": "icons/icon-128.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-16.png"
+    },
+    "default_title": "Auto Click Confirm Cyberpunk – Chatbot & CLI",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "i18n.js",
+        "content.js",
+        "autoContinue.js",
+        "hud.js",
+        "fileAttach.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "i18n/lang.json"
+      ],
+      "matches": [
+        "https://gemini.google.com/*"
+      ]
+    }
+  ]
+}

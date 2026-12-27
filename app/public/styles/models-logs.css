@@ -1,0 +1,124 @@
+@layer components {
+
+/* Model Table & Effort Badges */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.model-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.model-table th, .model-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--bg-border);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.model-table th {
+  color: var(--text-muted);
+}
+
+.model-inline-select {
+  width: 100%;
+  min-width: 165px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.effort-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.effort-low {
+  background-color: rgba(96, 165, 250, 0.14);
+  border-color: rgba(96, 165, 250, 0.34);
+  color: #93C5FD;
+}
+
+.effort-medium {
+  background-color: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.34);
+  color: #6EE7B7;
+}
+
+.effort-high {
+  background-color: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.36);
+  color: #FCD34D;
+}
+
+.effort-xhigh {
+  background-color: rgba(192, 132, 252, 0.14);
+  border-color: rgba(192, 132, 252, 0.36);
+  color: #D8B4FE;
+}
+
+/* Logs */
+.logs-box {
+  background-color: var(--bg-base);
+  border: 1px solid var(--bg-border);
+  border-radius: 10px;
+  padding: 12px;
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.log-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--bg-surface);
+  padding-bottom: 5px;
+}
+
+.log-ts { color: var(--text-dim); }
+.log-type { color: var(--warn); min-width: 64px; }
+.log-summary { color: var(--text-primary); }
+.log-detail { color: var(--text-muted); word-break: break-word; }
+
+/* Empty & Skeleton */
+.empty-state {
+  padding: 24px 16px;
+  text-align: center;
+  border: 1px dashed var(--bg-border);
+  border-radius: 10px;
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.skeleton-card, .skeleton-line {
+  background-color: var(--bg-hover);
+  border-radius: 8px;
+  animation: pulseOpacity 1.4s var(--ease-out) infinite;
+}
+
+.skeleton-card { height: 72px; }
+.skeleton-line { height: 20px; }
+
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+}
