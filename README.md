@@ -1,40 +1,73 @@
-<div align="center">
-  <img src="app/public/logo.png" alt="Antigravity CLI Control Logo" width="96" height="96" />
-  <h1>Antigravity CLI Control — Cyberpunk Edition</h1>
-  <p><strong>Cầu nối MCP cục bộ, Dashboard PWA giao diện Galaxy Aurora Cyan và Chrome Extension MV3 giúp Chatbot Web tự động hóa điều khiển Antigravity CLI.</strong></p>
+# Antigravity CLI Control — Cyberpunk Edition
 
-  <p>
-    <img src="https://img.shields.io/badge/version-v1.0.0-00e5ff?style=flat-square" alt="v1.0.0" />
-    <img src="https://img.shields.io/badge/edition-Cyberpunk-7c3aed?style=flat-square" alt="Cyberpunk" />
-    <img src="https://img.shields.io/badge/Node.js-v24.x-339933?style=flat-square" alt="Node.js v24.x" />
-    <img src="https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square" alt="Windows" />
-  </p>
-</div>
+**🇺🇸 English** | [🇻🇳 Tiếng Việt](./README.vi.md)
 
-> **Hệ sinh thái dùng chung với Antigravity CLI Control:**
-> - **[Zalo-bot-AI-Gemini-to-CLI](https://github.com/Vestormer/Zalo-bot-AI-Gemini-to-CLI)** — Tiện ích Zalo Bot chạy kèm Antigravity CLI Control: gửi thông báo tức thì, chụp màn hình và kiểm tra trạng thái từ xa.
-> - **[Language-Installer-VES](https://github.com/Vestormer/Language-Installer-VES)** — Công cụ cài đặt & chuyển đổi đa ngôn ngữ cho phần mềm, hỗ trợ dịch sang nhiều ngôn ngữ (tích hợp sẵn 42 gói ngôn ngữ cho Antigravity CLI Control).
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+![Version: v1.0.0](https://img.shields.io/badge/Version-v1.0.0-00E5FF.svg)
+![Edition: Cyberpunk](https://img.shields.io/badge/Edition-Cyberpunk-7C3AED.svg)
+![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
+![Node.js: v24.x](https://img.shields.io/badge/Node.js-v24.x-22C55E.svg)
 
----
+A 100% local **MCP Bridge**, **Cyberpunk Galaxy Aurora Cyan Dashboard PWA**, and **Chrome MV3 Extension** enabling Chatbot Web to automate and control **Antigravity CLI** on Windows.
 
-## Tính năng nổi bật
-
-- **Chatbot Web tự động hóa điều khiển CLI:** Kết nối trực tiếp Gemini Web với Antigravity CLI qua giao thức MCP cục bộ (`agy_run`, `agy_plan`, `agy_sessions_list`, `agy_sessions_clean`, `agy_usage`).
-- **Extension Chrome MV3 thông minh:** Tự động bấm xác nhận hộp thoại Cho phép (có bộ lọc lệnh nhạy cảm), tự động gửi `"Tiếp tục"` theo mốc tiến độ, nhận diện trạng thái `Chờ lệnh` / `Hoàn thành` kèm HUD đếm ngược và âm báo đồng bộ.
-- **4 ô tệp `.md` thông minh tiết kiệm token:** Đính kèm nhanh các tệp quy trình/ngữ cảnh `.md` chỉ bằng một cú bấm ngay trên Gemini Web, giúp điều phối Chatbot làm đầu não tư duy và giảm tối đa quota gọi CLI.
-- **Dashboard Cyberpunk — Galaxy Aurora Cyan:** Giao diện quản trị trực quan tích hợp bảng cài đặt đồ họa 3 mức (`Tắt` / `Đẹp` / `Sống động`), 6 công tắc hiệu ứng độc lập và tối ưu hiệu năng khi ẩn tab.
-- **Quản trị toàn diện & cục bộ an toàn:** Quản lý phiên CLI (Auto-Clean), tài khoản, policy model, log thời gian thực (SSE), khay hệ thống Windows và hệ thống plugin mở rộng — chỉ lắng nghe cục bộ (`127.0.0.1:50101`).
+> **Companion Ecosystem (Works Together with Antigravity CLI Control):**
+> - **[Zalo-bot-AI-Gemini-to-CLI](https://github.com/Vestormer/Zalo-bot-AI-Gemini-to-CLI)** — Companion Zalo Bot add-on requiring Antigravity CLI Control: instant status notifications, desktop screenshot capture, and remote status checks.
+> - **[Language-Installer-VES](https://github.com/Vestormer/Language-Installer-VES)** — Multi-language installer & translator for software, shipping with **42 ready-to-use language packs** for Antigravity CLI Control.
 
 ---
 
-## Bắt đầu nhanh
+## ✨ Key Features
 
-1. **Cài đặt phụ thuộc (Windows, Node.js `v24.x`):**
+- **Chatbot Web to CLI Automation (MCP Bridge):** Connects Gemini Web directly to Antigravity CLI through 5 local MCP tools (`agy_run`, `agy_plan`, `agy_sessions_list`, `agy_sessions_clean`, `agy_usage`).
+- **Smart Chrome MV3 Extension:** Auto-confirms permission prompts (with a built-in sensitive-command safety filter), auto-sends `"Continue"` by workflow progress markers, detects `Awaiting Command` & `100% Completed` states, and provides a live countdown HUD with synchronized server audio alerts.
+- **4 Quick `.md` Slots to Save Tokens & Quota:** One-click attachment of structured `.md` workflow/context files right inside Gemini Web, keeping the Chatbot as the reasoning brain while minimizing CLI calls and token usage.
+- **Cyberpunk Edition — Galaxy Aurora Cyan UI:** Lightweight Vanilla HTML/CSS/ESM dashboard featuring 3 graphics presets (`Off` / `Beautiful` / `Vivid`), 6 independent visual toggles (`ambient`, `particles`, `energy`, `starRing`, `blur`, `neon`), and automatic animation pause when hidden.
+- **Complete Local Management:** Manage CLI sessions (Auto-Clean), accounts, model policy, real-time SSE logs, plugin slots, and Windows system tray lifecycle.
+
+---
+
+## 💻 System Requirements
+
+- **OS:** Windows 10 / 11 (64-bit)
+- **Runtime:** Node.js **`v24.x`** (ESM)
+- **Browser:** Chromium-based browser (Chrome / Edge / Brave) for Extension MV3
+- **CLI:** Antigravity CLI (`agy`)
+
+---
+
+## 🚀 Quick Start (Windows)
+
+1. **Clone & install dependencies:**
    ```powershell
    git clone https://github.com/Vestormer/Antigravity-CLI-Control.git
    cd Antigravity-CLI-Control
    npm --prefix app install
    ```
-2. **Khởi chạy:** Mở **`Antigravity CLI Control Cyberpunk.exe`** (hoặc `npm --prefix app start`).
-3. **Nạp Extension:** Vào `chrome://extensions` → bật **Developer mode** → **Load unpacked** → chọn thư mục **`extension/`** rồi tải lại tab `gemini.google.com`.
-4. **Mở rộng tùy chọn:** Cài thêm [Zalo-bot-AI-Gemini-to-CLI](https://github.com/Vestormer/Zalo-bot-AI-Gemini-to-CLI) để giám sát qua Zalo và [Language-Installer-VES](https://github.com/Vestormer/Language-Installer-VES) để chuyển ngôn ngữ giao diện.
+2. **Launch:** Run **`Antigravity CLI Control Cyberpunk.exe`** (or `npm --prefix app start`).
+3. **Load Chrome Extension MV3:**
+   - Open `chrome://extensions` and enable **Developer mode**.
+   - Click **Load unpacked** → select the **`extension/`** folder, then reload `gemini.google.com`.
+4. **Optional Add-ons:** Pair with **[Zalo-bot-AI-Gemini-to-CLI](https://github.com/Vestormer/Zalo-bot-AI-Gemini-to-CLI)** for Zalo monitoring and **[Language-Installer-VES](https://github.com/Vestormer/Language-Installer-VES)** for multi-language UI packs.
+
+---
+
+## 🔒 Security & Privacy
+
+- **100% Local-Only Loopback:** Backend & MCP run strictly on `127.0.0.1:50101` (Hub on `4430`).
+- **Zero Secret Tracking:** Runtime data (`app/data/`), `app/node_modules/`, `Backup/`, `.env*`, and keys/certificates are excluded via `.gitignore`.
+- **Scoped Extension Permissions:** The Chrome Extension only requests host permissions for `gemini.google.com` and `127.0.0.1:50101`.
+
+---
+
+## 📜 Credits & License
+
+- **License:** [MIT License](./LICENSE) — `Copyright (c) 2026 Vestormer`
+- **Architecture:** Built for **Antigravity CLI MCP Bridge, Dashboard PWA & Chrome MV3 Extension** (`127.0.0.1` local-only).
+- **Third-Party Open Source Libraries:** Built with [`@modelcontextprotocol/sdk`](https://www.npmjs.com/package/@modelcontextprotocol/sdk) and [`zod`](https://www.npmjs.com/package/zod).
+- **Disclaimer & Trademarks:** Independent community open-source project; not affiliated with, endorsed by, or sponsored by Google or Antigravity. Provided **"AS IS"** under the MIT License. *Google, Gemini, Antigravity, Chrome, and Windows are trademarks of their respective owners.*
+
+<p align="center">
+  <img src="./assets/logo.png" width="96" alt="Vestormer Logo" />
+  <br />
+  <sub>Built with passion by Vestormer · MIT License</sub>
+</p>
