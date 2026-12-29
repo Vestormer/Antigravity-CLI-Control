@@ -1,6 +1,6 @@
 {
   "name": "antigravity-cli-control",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Antigravity CLI Control - MCP Bridge & Local Dashboard by Vestormer",
   "private": true,
   "type": "module",

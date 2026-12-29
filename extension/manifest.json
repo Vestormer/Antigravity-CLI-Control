@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Auto Click Confirm Cyberpunk – Chatbot & CLI",
   "short_name": "Auto Confirm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Vestormer",
   "description": "Tự động bấm xác nhận cho phép trên Gemini Web cho Chatbot & CLI.",
   "permissions": [

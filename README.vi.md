@@ -3,7 +3,7 @@
 [🇺🇸 English](./README.md) | **🇻🇳 Tiếng Việt**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-![Version: v1.0.0](https://img.shields.io/badge/Version-v1.0.0-00E5FF.svg)
+![Version: v1.0.1](https://img.shields.io/badge/Version-v1.0.1-00E5FF.svg)
 ![Edition: Cyberpunk](https://img.shields.io/badge/Edition-Cyberpunk-7C3AED.svg)
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
 ![Node.js: v24.x](https://img.shields.io/badge/Node.js-v24.x-22C55E.svg)

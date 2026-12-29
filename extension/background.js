@@ -25,8 +25,19 @@ const mkWf = (tabId, step, total, phase, label, dueAt = null) => ({ tabId, step,
 const enterAwaiting = (cfg, state, tabId, step, total, label, logTxt) => { getTab(state, tabId).workflow = mkWf(tabId, step, total, "awaiting", label); pushLog(state, "WAIT", logTxt, false); playWaitSfx(cfg, tabId); };
 const saveState = (state) => chrome.storage.local.set({ [STATE_KEY]: state });
 const sendTab = (id, msg) => chrome.tabs.sendMessage(id, msg).catch(() => null);
+let bootChecked = false;
+const freshState = () => ({ pending: {}, totalClicks: 0, logs: [], serverOnline: null, tabs: {} });
+const resetSessionState = async () => { clearMapTimer(continueTimers); clearMapTimer(rescanTimers); clearAlertSfx(null); const s = freshState(); await saveState(s); return s; };
+async function ensureFreshBoot() {
+  if (bootChecked) return; bootChecked = true;
+  if (!chrome.storage?.session) return;
+  const ss = await chrome.storage.session.get("accBoot").catch(() => ({ accBoot: true }));
+  if (ss?.accBoot) return;
+  await chrome.storage.session.set({ accBoot: true }).catch(() => {});
+  await resetSessionState();
+}
 async function loadData() {
-  await globalThis.__AGY_EXT_I18N__.ready; const res = await chrome.storage.local.get([CFG_KEY, STATE_KEY]), raw = res[STATE_KEY] || {};
+  await globalThis.__AGY_EXT_I18N__.ready; await ensureFreshBoot(); const res = await chrome.storage.local.get([CFG_KEY, STATE_KEY]), raw = res[STATE_KEY] || {};
   return {
     cfg: { ...DEF_CFG, ...(res[CFG_KEY] || {}) },
     state: { pending: { ...(raw.pending || {}) }, totalClicks: Number(raw.totalClicks || 0), logs: Array.isArray(raw.logs) ? raw.logs.slice(0, MAX_LOGS) : [], serverOnline: typeof raw.serverOnline === "boolean" ? raw.serverOnline : null, tabs: raw.tabs && typeof raw.tabs === "object" ? { ...raw.tabs } : {} }
@@ -117,7 +128,7 @@ function runContinueAttempt(tabId, step, total, attempt) {
 }
 
 chrome.runtime.onInstalled.addListener(() => { ensureAlarm(); queued(async () => { await chrome.storage.local.remove(LEGACY_KEYS); const { cfg, state } = await loadData(); await chrome.storage.local.set({ [CFG_KEY]: cfg, [STATE_KEY]: state }); updateBadge(cfg, state); await reinjectGeminiTabs(); }).finally(() => checkServer()); });
-chrome.runtime.onStartup.addListener(() => { ensureAlarm(); queued(async () => { const { cfg, state } = await loadData(); updateBadge(cfg, state); }).finally(() => checkServer()); });
+chrome.runtime.onStartup.addListener(() => { ensureAlarm(); queued(async () => { bootChecked = true; await chrome.storage?.session?.set?.({ accBoot: true }).catch(() => {}); const state = await resetSessionState(); const { cfg } = await loadData(); updateBadge(cfg, state); }).finally(() => checkServer()); });
 chrome.alarms.onAlarm.addListener((alarm) => { if (alarm?.name === ALARM_NAME) checkServer(); });
 chrome.tabs.onActivated.addListener(({ tabId }) => { if (Date.now() - lastCheckTs >= 5000) chrome.tabs.get(tabId).then((t) => { if (isGeminiUrl(t?.url)) checkServer(); }).catch(() => {}); });
 chrome.storage.onChanged.addListener((ch, area) => {
@@ -219,6 +230,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }).catch(() => sendResponse({ ok: false, error: t("ext.bg_local_server_err") }));
     return true;
   }
-  if (msg?.type === "CLEAR_LOGS") { queued(async () => { const { state } = await loadData(); state.logs = []; await saveState(state); sendResponse({ ok: true }); }); return true; }
+  if (msg?.type === "CLEAR_LOGS") { queued(async () => { const { state } = await loadData(); state.logs = []; state.totalClicks = 0; await saveState(state); sendResponse({ ok: true }); }); return true; }
   return false;
 });
