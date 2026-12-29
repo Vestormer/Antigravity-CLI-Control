@@ -1,4 +1,4 @@
-# Antigravity CLI Control — Phiên Bản Cyberpunk
+# Antigravity CLI Control Cyberpunk — Chatbot to CLI
 
 [🇺🇸 English](./README.md) | **🇻🇳 Tiếng Việt**
 
